@@ -1,0 +1,13 @@
+name: Branch changed
+
+# Pages can only be deployed from main. This run only signals the main workflow
+# ("Preview on GitHub Pages"), which then rebuilds and publishes this branch under /steep/.
+on:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Branch ${{ github.ref_name }} changed; main's Pages workflow will publish it."
