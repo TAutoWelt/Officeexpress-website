@@ -2,7 +2,7 @@ name: Preview on GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [redesign-steep]
   workflow_dispatch:
 
 permissions:
