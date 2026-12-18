@@ -1,4 +1,5 @@
 ---
+import { u, pdfUrl } from '../data/paths';
 import { Image } from 'astro:assets';
 import { type Catalogue, coverOf, catalogues } from '../data/catalogues';
 interface Props { featured: Catalogue }
@@ -22,7 +23,7 @@ const brands = ['MAPED', 'KARBON', 'OPTIMA', 'PARKER', 'BTS STREET', 'EUROCOM', 
         Прелистајте ги каталозите на Офис Експрес онлајн или превземете ги во PDF. {catalogues.length} каталози, на едно место.
       </p>
       <div class="hero-in mt-9 flex flex-wrap gap-3" style="--d:3">
-        <a href={`/katalozi/${featured.slug}/`} class="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white shadow-[0_12px_30px_-10px_rgb(237_28_36_/_0.7)] transition hover:-translate-y-0.5 hover:bg-brand-dark">
+        <a href={u(`/katalozi/${featured.slug}/`)} class="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white shadow-[0_12px_30px_-10px_rgb(237_28_36_/_0.7)] transition hover:-translate-y-0.5 hover:bg-brand-dark">
           Прелистај го новиот каталог
           <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
@@ -30,7 +31,7 @@ const brands = ['MAPED', 'KARBON', 'OPTIMA', 'PARKER', 'BTS STREET', 'EUROCOM', 
       </div>
     </div>
 
-    <a href={`/katalozi/${featured.slug}/`} class="group relative block" aria-label={featured.title}>
+    <a href={u(`/katalozi/${featured.slug}/`)} class="group relative block" aria-label={featured.title}>
       <div data-parallax="-0.06">
         <div class="float">
           <div class="hero-cover relative rounded-[2rem] bg-white p-3 shadow-[0_40px_80px_-30px_rgb(35_31_32_/_0.35)] ring-1 ring-line transition-transform duration-700 group-hover:scale-[1.02]">

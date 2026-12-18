@@ -1,7 +1,8 @@
 ---
+import { pdfUrl } from '../data/paths';
 interface Props { pdf: string; title: string }
 const { pdf, title } = Astro.props;
-const src = encodeURI(pdf);
+const src = pdfUrl(pdf);
 ---
 <div class="pdf-viewer relative" data-src={src} data-title={title}>
   <div class="viewer-stage relative flex min-h-[60vh] items-center justify-center overflow-hidden rounded-[2rem] bg-paper ring-1 ring-line sm:min-h-[72vh]">
@@ -85,11 +86,11 @@ const src = encodeURI(pdf);
         url: root.dataset.src!,
         disableAutoFetch: true,
         rangeChunkSize: 262144,
-        cMapUrl: '/pdfjs/cmaps/',
+        cMapUrl: `${import.meta.env.BASE_URL}pdfjs/cmaps/`,
         cMapPacked: true,
-        standardFontDataUrl: '/pdfjs/standard_fonts/',
-        wasmUrl: '/pdfjs/wasm/',
-        iccUrl: '/pdfjs/iccs/',
+        standardFontDataUrl: `${import.meta.env.BASE_URL}pdfjs/standard_fonts/`,
+        wasmUrl: `${import.meta.env.BASE_URL}pdfjs/wasm/`,
+        iccUrl: `${import.meta.env.BASE_URL}pdfjs/iccs/`,
       }).promise;
     } catch (err) {
       console.error(err);

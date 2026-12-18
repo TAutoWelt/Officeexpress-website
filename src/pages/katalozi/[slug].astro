@@ -1,4 +1,5 @@
 ---
+import { u, pdfUrl } from '../../data/paths';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PdfViewer from '../../components/PdfViewer.astro';
@@ -11,11 +12,11 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: Catalogue };
 const cover = coverOf(c);
 const others = catalogues.filter((o) => o.slug !== c.slug).slice(0, 3);
-const pdfHref = encodeURI(c.pdf);
+const pdfHref = pdfUrl(c.pdf);
 ---
 <Base title={c.title} description={`${c.title}${c.tagline ? `: ${c.tagline}` : ''}. Прелистајте го онлајн или превземете го во PDF.`} image={cover}>
   <section class="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
-    <a href="/#katalozi" class="group inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-ink">
+    <a href={u("/#katalozi")} class="group inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-ink">
       <svg class="size-4 transition-transform group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
       Сите каталози
     </a>
@@ -54,7 +55,7 @@ const pdfHref = encodeURI(c.pdf);
   <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8">
     <div class="flex items-end justify-between gap-4" data-reveal>
       <h2 class="font-display text-2xl font-semibold sm:text-3xl">Други каталози</h2>
-      <a href="/#katalozi" class="text-sm font-semibold text-brand hover:underline">Види ги сите</a>
+      <a href={u("/#katalozi")} class="text-sm font-semibold text-brand hover:underline">Види ги сите</a>
     </div>
     <div class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       {others.map((o, i) => <CatalogueCard c={o} i={i} />)}
