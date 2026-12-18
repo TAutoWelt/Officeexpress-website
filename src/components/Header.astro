@@ -1,8 +1,8 @@
 ---
-import { u, pdfUrl } from '../data/paths';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { contact } from '../data/catalogues';
+import { u } from '../data/paths';
 const nav = [
   { href: u('/#katalozi'), label: 'Каталози' },
   { href: u('/#za-nas'), label: 'За нас' },
@@ -10,55 +10,40 @@ const nav = [
 ];
 ---
 <header class="site-header fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300" transition:persist>
-  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-    <a href={u("/")} class="shrink-0" aria-label="Офис Експрес, почетна">
-      <Image src={logo} alt="Office Express" width={210} class="h-auto w-[170px] sm:w-[210px]" loading="eager" />
+  <div class="mx-auto grid h-18 max-w-[1200px] grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr] sm:px-8">
+    <a href={u('/')} class="w-fit shrink-0" aria-label="Офис Експрес, почетна">
+      <Image src={logo} alt="Office Express" width={190} class="h-auto w-[150px] sm:w-[180px]" loading="eager" />
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Главна навигација">
-      {nav.map((n) => (
-        <a href={n.href} class="nav-link relative rounded-full px-4 py-2 text-[15px] font-semibold text-ink/80 transition-colors hover:text-ink">
-          {n.label}
-        </a>
-      ))}
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Главна навигација">
+      {nav.map((n) => <a href={n.href} class="py-0.5 text-[16px] text-ink transition-opacity hover:opacity-60">{n.label}</a>)}
     </nav>
 
-    <div class="hidden items-center gap-2 md:flex">
-      <a href={contact.phoneHref} class="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand">
-        <svg class="size-4 transition-transform group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-        {contact.phone}
-      </a>
+    <div class="hidden items-center justify-end gap-6 md:flex">
+      <a href={contact.phoneHref} class="text-[16px] text-ink transition-opacity hover:opacity-60">{contact.phone}</a>
+      <a href={u('/#katalozi')} class="pill-filled !py-2.5">Каталози</a>
     </div>
 
-    <button id="menu-btn" class="relative grid size-11 place-items-center rounded-full bg-paper md:hidden" aria-label="Мени" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="menu-line absolute h-0.5 w-5 -translate-y-1.5 bg-ink transition-transform duration-300"></span>
-      <span class="menu-line absolute h-0.5 w-5 translate-y-1.5 bg-ink transition-transform duration-300"></span>
+    <button id="menu-btn" class="relative grid size-11 place-items-center rounded-full bg-mist md:hidden" aria-label="Мени" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-line absolute h-px w-5 -translate-y-1 bg-ink transition-transform duration-300"></span>
+      <span class="menu-line absolute h-px w-5 translate-y-1 bg-ink transition-transform duration-300"></span>
     </button>
   </div>
 
-  <div id="mobile-menu" class="pointer-events-none fixed inset-x-0 top-18 bottom-0 bg-white/95 opacity-0 backdrop-blur-xl transition-opacity duration-300 md:hidden" aria-hidden="true">
-    <nav class="flex flex-col gap-2 px-6 pt-8" aria-label="Мобилна навигација">
+  <div id="mobile-menu" class="pointer-events-none fixed inset-x-0 top-18 bottom-0 bg-white opacity-0 transition-opacity duration-300 md:hidden" aria-hidden="true">
+    <nav class="flex flex-col gap-3 px-6 pt-10" aria-label="Мобилна навигација">
       {nav.map((n, i) => (
-        <a href={n.href} class="mobile-link translate-y-3 font-display text-3xl font-semibold opacity-0 transition duration-500" style={`transition-delay:${80 + i * 60}ms`}>{n.label}</a>
+        <a href={n.href} class="mobile-link translate-y-3 font-serif text-5xl opacity-0 transition duration-500" style={`transition-delay:${80 + i * 60}ms`}>{n.label}</a>
       ))}
-      <a href={contact.phoneHref} class="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-white">{contact.phone}</a>
-      <a href={`mailto:${contact.email}`} class="text-muted">{contact.email}</a>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={contact.phoneHref} class="pill-filled">{contact.phone}</a>
+        <a href={`mailto:${contact.email}`} class="pill-ghost">Е-пошта</a>
+      </div>
     </nav>
   </div>
 </header>
 
 <style>
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 1rem; right: 1rem; bottom: 0.35rem;
-    height: 2px;
-    background: var(--color-brand);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.4s var(--ease-out-expo);
-  }
-  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
   :global(.site-header[data-open='true']) #mobile-menu { opacity: 1; pointer-events: auto; }
   :global(.site-header[data-open='true']) .mobile-link { opacity: 1; transform: none; }
   :global(.site-header[data-open='true']) .menu-line:first-child { transform: rotate(45deg); }

@@ -1,72 +1,105 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/manrope';
-@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/source-serif-4/opsz-italic.css';
+@import '@fontsource-variable/inter';
 
+/* "Steep" style: serif headlines on warm paper, achromatic UI, one peach accent. */
 @theme {
+  --color-ink: #17191c;
+  --color-paper: #ffffff;
+  --color-mist: #f2f2f3;
+  --color-fog: #fafafb;
+  --color-slate: #777b86;
+  --color-ash: #979799;
+  --color-smoke: #a3a6af;
+  --color-line: #ececec;
+  --color-peach: #fbe1d1;
+  --color-sienna: #5d2a1a;
+  /* Kept only for the logo's own red; not used as a UI colour. */
   --color-brand: #ed1c24;
-  --color-brand-dark: #c4121a;
-  --color-ink: #231f20;
-  --color-muted: #6b6668;
-  --color-paper: #f6f4f2;
-  --color-line: #e7e3df;
-  --font-sans: 'Manrope Variable', system-ui, sans-serif;
-  --font-display: 'Unbounded Variable', 'Manrope Variable', system-ui, sans-serif;
+
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --text-caption: 15px;
+  --text-caption--line-height: 1.5;
+  --text-body: 17px;
+  --text-body--line-height: 1.35;
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 1.35;
+  --text-subheading: 22px;
+  --text-subheading--line-height: 1.5;
+  --text-heading-sm: 26px;
+  --text-heading-sm--line-height: 1.18;
+  --text-heading-sm--letter-spacing: -0.009em;
+  --text-heading: 44px;
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.015em;
+  --text-heading-lg: 64px;
+  --text-heading-lg--line-height: 1.1;
+  --text-heading-lg--letter-spacing: -0.015em;
+  --text-display: 90px;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
+
+  --radius-card: 24px;
+  --radius-elevated: 20px;
+  --radius-small: 16px;
+  --radius-image: 12px;
+
+  --shadow-float: 0 0 0 1px rgba(4, 23, 43, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-popover: 0 0 0 1px rgb(0 0 0 / 0.05), 0 4px 24px 0 rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 0 0 1px rgb(0 0 0 / 0.05), 0 8px 40px 0 rgba(0, 0, 0, 0.1);
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply bg-white text-ink font-sans antialiased; }
-::selection { background: var(--color-brand); color: white; }
+body { @apply bg-paper text-ink font-sans antialiased; font-size: 17px; line-height: 1.45; font-weight: 400; }
+h1, h2 { font-family: var(--font-serif); font-weight: 400; font-optical-sizing: auto; }
+::selection { background: var(--color-peach); color: var(--color-sienna); }
 
-/* ---------- Reveal on scroll ---------- */
+/* Shared building blocks */
+@utility pill {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-[16px] leading-none whitespace-nowrap transition-colors duration-300;
+}
+@utility pill-filled {
+  @apply pill border-ink bg-ink text-white hover:bg-ink/85;
+}
+@utility pill-ghost {
+  @apply pill border-ink bg-transparent text-ink hover:bg-ink hover:text-white;
+}
+@utility arrow-link {
+  @apply inline-flex items-center gap-1.5 text-[16px] text-ink underline-offset-4 hover:underline;
+}
+@utility tag {
+  @apply text-[14px] text-ash;
+}
+
+/* ---------- Reveal on scroll (quiet) ---------- */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
-  transition-delay: calc(var(--i, 0) * 70ms);
+  transform: translateY(18px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 80ms);
 }
 [data-reveal].is-in { opacity: 1; transform: none; }
 
-/* ---------- Floating cover in the hero ---------- */
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50% { transform: translateY(-14px) rotate(0.5deg); }
+/* ---------- Floating artifacts ---------- */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate3d(0, -10px, 0) rotate(calc(var(--r, 0deg) * -0.4)); }
 }
-.float { animation: float 7s ease-in-out infinite; }
-
-@keyframes blob {
-  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg) scale(1); }
-  50% { border-radius: 58% 42% 38% 62% / 55% 35% 65% 45%; transform: rotate(25deg) scale(1.06); }
-}
-.blob { animation: blob 16s ease-in-out infinite; }
-
-/* ---------- Marquee ---------- */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { animation: marquee 30s linear infinite; }
-.marquee-wrap:hover .marquee { animation-play-state: paused; }
-
-/* ---------- 3D tilt cards ---------- */
-.tilt {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
-  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
-  will-change: transform;
-}
-.tilt-glare {
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.55), transparent 55%);
-  opacity: 0; transition: opacity 0.4s;
-}
-.group:hover .tilt-glare { opacity: 1; }
+.drift { animation: drift var(--dur, 9s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
 
 /* ---------- Header on scroll ---------- */
-.site-header[data-scrolled='true'] { @apply bg-white/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl; }
+.site-header[data-scrolled='true'] { @apply bg-white/80 backdrop-blur-xl; box-shadow: 0 1px 0 var(--color-line); }
 
-/* ---------- View transitions ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .float, .blob, .marquee { animation: none; }
-  .tilt { transition: none; transform: none !important; }
+  .drift { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

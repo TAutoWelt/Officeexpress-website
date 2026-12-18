@@ -1,33 +1,31 @@
 ---
 import { contact } from '../data/catalogues';
-const items = [
-  { label: 'Телефон', value: contact.phone, href: contact.phoneHref, icon: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z' },
-  { label: 'Е-пошта', value: contact.email, href: `mailto:${contact.email}`, icon: 'M3 5h18v14H3zM3 6l9 7 9-7' },
-  { label: 'Адреса', value: `${contact.street}, ${contact.city}`, href: contact.mapsUrl, icon: 'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
+const rows = [
+  { label: 'Телефон', value: contact.phone, href: contact.phoneHref },
+  { label: 'Е-пошта', value: contact.email, href: `mailto:${contact.email}` },
+  { label: 'Адреса', value: `${contact.street}, ${contact.city}`, href: contact.mapsUrl, external: true },
 ];
 ---
-<section id="kontakt" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-  <div class="relative overflow-hidden rounded-[2rem] bg-ink px-5 py-12 sm:rounded-[2.5rem] text-white sm:px-14 lg:py-20">
-    <div class="pointer-events-none absolute -right-24 -bottom-24 size-96 bg-brand/40 blur-3xl blob" aria-hidden="true"></div>
-    <div class="relative grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-      <div data-reveal>
-        <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">Контакт</p>
-        <h2 class="mt-3 font-display text-[1.9rem] leading-tight font-semibold tracking-tight sm:text-5xl">Имате прашање или ви треба понуда?</h2>
-        <p class="mt-5 max-w-md text-lg text-white/70">Јавете ни се или пишете ни. Ќе ви одговориме во најкраток рок.</p>
-        <a href={`mailto:${contact.email}?subject=${encodeURIComponent('Барање за понуда')}`} class="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold transition hover:-translate-y-0.5 hover:bg-white hover:text-ink">Пишете ни</a>
+<!-- The page's one peach accent card -->
+<section id="kontakt" class="pb-20 lg:pb-28">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="grid gap-12 rounded-[24px] bg-peach px-6 py-12 text-sienna sm:px-12 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-16" data-reveal>
+      <div>
+        <p class="text-[14px] text-sienna/70">Контакт</p>
+        <h2 class="mt-3 text-[44px] leading-[1.1] tracking-[-0.015em] sm:text-heading-lg">Имате прашање или ви треба <em>понуда</em>?</h2>
+        <p class="mt-5 max-w-md text-[18px] text-sienna/80">Јавете ни се или пишете ни. Ќе ви одговориме во најкраток рок.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={contact.phoneHref} class="pill border-sienna bg-sienna text-peach hover:bg-sienna/85">Јавете се</a>
+          <a href={`mailto:${contact.email}?subject=${encodeURIComponent('Барање за понуда')}`} class="pill border-sienna text-sienna hover:bg-sienna hover:text-peach">Пишете ни</a>
+        </div>
       </div>
-      <ul class="grid min-w-0 gap-4">
-        {items.map((it, i) => (
-          <li data-reveal style={`--i:${i + 1}`}>
-            <a href={it.href} target={it.label === 'Адреса' ? '_blank' : undefined} rel={it.label === 'Адреса' ? 'noopener' : undefined} class="group flex items-center gap-4 rounded-2xl bg-white/5 p-4 sm:gap-5 sm:p-5 ring-1 ring-white/10 transition hover:bg-white/10">
-              <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 transition-colors group-hover:bg-brand">
-                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={it.icon} /></svg>
-              </span>
-              <span class="min-w-0">
-                <span class="block text-xs font-semibold uppercase tracking-wider text-white/50">{it.label}</span>
-                <span class="mt-0.5 block [overflow-wrap:anywhere] text-base font-semibold sm:text-lg">{it.value}</span>
-              </span>
-              <svg class="ml-auto size-5 -translate-x-2 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      <ul class="self-center border-t border-sienna/20">
+        {rows.map((r) => (
+          <li class="border-b border-sienna/20">
+            <a href={r.href} target={r.external ? '_blank' : undefined} rel={r.external ? 'noopener' : undefined} class="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+              <span class="basis-full text-[14px] text-sienna/70 sm:basis-auto sm:w-24 sm:shrink-0">{r.label}</span>
+              <span class="min-w-0 flex-1 text-[18px] [overflow-wrap:anywhere] sm:text-[20px]">{r.value}</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
             </a>
           </li>
         ))}

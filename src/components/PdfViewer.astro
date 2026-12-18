@@ -5,37 +5,37 @@ const { pdf, title } = Astro.props;
 const src = pdfUrl(pdf);
 ---
 <div class="pdf-viewer relative" data-src={src} data-title={title}>
-  <div class="viewer-stage relative flex min-h-[60vh] items-center justify-center overflow-hidden rounded-[2rem] bg-paper ring-1 ring-line sm:min-h-[72vh]">
+  <div class="viewer-stage relative flex min-h-[60vh] items-center justify-center overflow-hidden rounded-[24px] bg-mist sm:min-h-[72vh]">
     <div class="viewer-pages flex items-center justify-center gap-0 p-4 sm:p-8" aria-live="polite"></div>
 
     <div class="viewer-loading absolute inset-0 grid place-items-center">
-      <div class="flex flex-col items-center gap-4 text-muted">
-        <span class="size-10 animate-spin rounded-full border-[3px] border-line border-t-brand"></span>
-        <span class="viewer-status text-sm font-semibold">Се вчитува каталогот…</span>
+      <div class="flex flex-col items-center gap-4 text-slate">
+        <span class="size-10 animate-spin rounded-full border-[3px] border-line border-t-ink"></span>
+        <span class="viewer-status text-[15px]">Се вчитува каталогот…</span>
       </div>
     </div>
 
     <div class="viewer-error absolute inset-0 hidden place-items-center p-8 text-center">
       <div>
-        <p class="font-semibold">Каталогот не може да се прикаже овде.</p>
-        <a href={src} target="_blank" rel="noopener" class="mt-4 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-brand">Отвори го PDF-от</a>
+        <p class="text-[17px]">Каталогот не може да се прикаже овде.</p>
+        <a href={src} target="_blank" rel="noopener" class="pill-filled mt-5">Отвори го PDF-от</a>
       </div>
     </div>
 
-    <button class="viewer-prev absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-lg ring-1 ring-line backdrop-blur transition hover:scale-105 hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:left-5" aria-label="Претходна страна" disabled>
+    <button class="viewer-prev absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white shadow-popover transition hover:scale-105 disabled:pointer-events-none disabled:opacity-0 sm:left-5" aria-label="Претходна страна" disabled>
       <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
-    <button class="viewer-next absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-lg ring-1 ring-line backdrop-blur transition hover:scale-105 hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:right-5" aria-label="Следна страна" disabled>
+    <button class="viewer-next absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white shadow-popover transition hover:scale-105 disabled:pointer-events-none disabled:opacity-0 sm:right-5" aria-label="Следна страна" disabled>
       <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
     </button>
   </div>
 
   <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
-    <p class="viewer-counter text-sm font-semibold text-muted tabular-nums">&nbsp;</p>
-    <div class="viewer-progress h-1 flex-1 overflow-hidden rounded-full bg-line max-sm:order-last max-sm:basis-full">
-      <div class="viewer-bar h-full w-0 rounded-full bg-brand transition-[width] duration-500 ease-[var(--ease-out-expo)]"></div>
+    <p class="viewer-counter text-[15px] text-slate tabular-nums">&nbsp;</p>
+    <div class="viewer-progress h-px flex-1 overflow-hidden rounded-full bg-line max-sm:order-last max-sm:basis-full">
+      <div class="viewer-bar h-full w-0 rounded-full bg-ink transition-[width] duration-500 ease-[var(--ease-out-expo)]"></div>
     </div>
-    <button class="viewer-fs inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-ink">
+    <button class="viewer-fs pill-ghost !py-2.5">
       <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
       Цел екран
     </button>
@@ -48,7 +48,7 @@ const src = pdfUrl(pdf);
     max-height: calc(var(--stage-h, 70vh) - 4rem);
     width: auto;
     max-width: 100%;
-    box-shadow: 0 25px 50px -20px rgb(35 31 32 / 0.35);
+    box-shadow: 0 0 0 1px rgba(4,23,43,0.05), 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
     background: white;
   }
   .viewer-pages.spread canvas { max-width: 50%; }
