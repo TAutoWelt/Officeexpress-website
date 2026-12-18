@@ -1,0 +1,194 @@
+---
+interface Props { pdf: string; title: string }
+const { pdf, title } = Astro.props;
+const src = encodeURI(pdf);
+---
+<div class="pdf-viewer relative" data-src={src} data-title={title}>
+  <div class="viewer-stage relative flex min-h-[60vh] items-center justify-center overflow-hidden rounded-[2rem] bg-paper ring-1 ring-line sm:min-h-[72vh]">
+    <div class="viewer-pages flex items-center justify-center gap-0 p-4 sm:p-8" aria-live="polite"></div>
+
+    <div class="viewer-loading absolute inset-0 grid place-items-center">
+      <div class="flex flex-col items-center gap-4 text-muted">
+        <span class="size-10 animate-spin rounded-full border-[3px] border-line border-t-brand"></span>
+        <span class="viewer-status text-sm font-semibold">Се вчитува каталогот…</span>
+      </div>
+    </div>
+
+    <div class="viewer-error absolute inset-0 hidden place-items-center p-8 text-center">
+      <div>
+        <p class="font-semibold">Каталогот не може да се прикаже овде.</p>
+        <a href={src} target="_blank" rel="noopener" class="mt-4 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-brand">Отвори го PDF-от</a>
+      </div>
+    </div>
+
+    <button class="viewer-prev absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-lg ring-1 ring-line backdrop-blur transition hover:scale-105 hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:left-5" aria-label="Претходна страна" disabled>
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="viewer-next absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-lg ring-1 ring-line backdrop-blur transition hover:scale-105 hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:right-5" aria-label="Следна страна" disabled>
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+    <p class="viewer-counter text-sm font-semibold text-muted tabular-nums">&nbsp;</p>
+    <div class="viewer-progress h-1 flex-1 overflow-hidden rounded-full bg-line max-sm:order-last max-sm:basis-full">
+      <div class="viewer-bar h-full w-0 rounded-full bg-brand transition-[width] duration-500 ease-[var(--ease-out-expo)]"></div>
+    </div>
+    <button class="viewer-fs inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-ink">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+      Цел екран
+    </button>
+  </div>
+</div>
+
+<style>
+  .viewer-pages canvas {
+    display: block;
+    max-height: calc(var(--stage-h, 70vh) - 4rem);
+    width: auto;
+    max-width: 100%;
+    box-shadow: 0 25px 50px -20px rgb(35 31 32 / 0.35);
+    background: white;
+  }
+  .viewer-pages.spread canvas { max-width: 50%; }
+  .viewer-pages.spread canvas:first-child:not(:only-child) { border-radius: 6px 0 0 6px; box-shadow: -12px 25px 50px -20px rgb(35 31 32 / 0.35), inset -20px 0 30px -20px rgb(0 0 0 / 0.2); }
+  .viewer-pages.spread canvas:last-child:not(:only-child) { border-radius: 0 6px 6px 0; }
+  .viewer-pages.turn-next { animation: turn-next 0.55s var(--ease-out-expo); }
+  .viewer-pages.turn-prev { animation: turn-prev 0.55s var(--ease-out-expo); }
+  @keyframes turn-next { from { opacity: 0; transform: translateX(40px) rotateY(-8deg); } }
+  @keyframes turn-prev { from { opacity: 0; transform: translateX(-40px) rotateY(8deg); } }
+  .pdf-viewer:fullscreen { background: white; padding: 1.5rem; display: flex; flex-direction: column; }
+  .pdf-viewer:fullscreen .viewer-stage { flex: 1; --stage-h: calc(100vh - 7rem); }
+  @media (prefers-reduced-motion: reduce) { .viewer-pages.turn-next, .viewer-pages.turn-prev { animation: none; } }
+</style>
+
+<script>
+  import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+  import type { PDFDocumentProxy } from 'pdfjs-dist';
+
+  async function mount(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const pagesEl = $('.viewer-pages');
+    const stage = $('.viewer-stage');
+    const prev = $<HTMLButtonElement>('.viewer-prev');
+    const next = $<HTMLButtonElement>('.viewer-next');
+    const counter = $('.viewer-counter');
+    const bar = $('.viewer-bar');
+
+    let doc: PDFDocumentProxy;
+    try {
+      const pdfjs = await import('pdfjs-dist');
+      pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+      doc = await pdfjs.getDocument({
+        url: root.dataset.src!,
+        disableAutoFetch: true,
+        rangeChunkSize: 262144,
+        cMapUrl: '/pdfjs/cmaps/',
+        cMapPacked: true,
+        standardFontDataUrl: '/pdfjs/standard_fonts/',
+        wasmUrl: '/pdfjs/wasm/',
+        iccUrl: '/pdfjs/iccs/',
+      }).promise;
+    } catch (err) {
+      console.error(err);
+      $('.viewer-loading').hidden = true;
+      $('.viewer-error').style.display = 'grid';
+      return;
+    }
+
+    const total = doc.numPages;
+    const isSpread = () => window.innerWidth >= 1024 && stage.clientWidth > stage.clientHeight * 1.1;
+    // Page 1 alone (cover), then 2-3, 4-5 ... on wide screens.
+    const groupFor = (p: number) => {
+      if (!isSpread() || p === 1) return [p];
+      const left = p % 2 === 0 ? p : p - 1;
+      return [left, left + 1].filter((n) => n <= total);
+    };
+    let current = groupFor(1);
+    let busy = false;
+
+    async function draw(nums: number[]) {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const targetH = Math.max(stage.clientHeight - 64, 300);
+      const canvases = await Promise.all(
+        nums.map(async (n) => {
+          const page = await doc.getPage(n);
+          const base = page.getViewport({ scale: 1 });
+          const scale = (targetH / base.height) * ratio;
+          const vp = page.getViewport({ scale });
+          const c = document.createElement('canvas');
+          c.width = Math.floor(vp.width);
+          c.height = Math.floor(vp.height);
+          c.setAttribute('aria-label', `Страна ${n}`);
+          await page.render({ canvas: c, viewport: vp }).promise;
+          return c;
+        }),
+      );
+      return canvases;
+    }
+
+    async function show(nums: number[], dir: 'next' | 'prev' | null) {
+      if (busy) return;
+      busy = true;
+      try {
+        const canvases = await draw(nums);
+        pagesEl.replaceChildren(...canvases);
+        pagesEl.classList.toggle('spread', nums.length > 1 || isSpread());
+        pagesEl.classList.remove('turn-next', 'turn-prev');
+        void pagesEl.offsetWidth;
+        if (dir) pagesEl.classList.add(`turn-${dir}`);
+        current = nums;
+        const last = nums[nums.length - 1];
+        counter.textContent = nums.length > 1 ? `Страни ${nums[0]}–${last} од ${total}` : `Страна ${nums[0]} од ${total}`;
+        bar.style.width = `${(last / total) * 100}%`;
+        prev.disabled = nums[0] <= 1;
+        next.disabled = last >= total;
+        $('.viewer-loading').hidden = true;
+        // Warm up the next pages in the background.
+        for (const n of [last + 1, last + 2]) if (n <= total) doc.getPage(n);
+      } finally {
+        busy = false;
+      }
+    }
+
+    const goNext = () => { const last = current[current.length - 1]; if (last < total) show(groupFor(last + 1), 'next'); };
+    const goPrev = () => { if (current[0] > 1) show(groupFor(current[0] - 1), 'prev'); };
+    next.addEventListener('click', goNext);
+    prev.addEventListener('click', goPrev);
+    root.tabIndex = -1;
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.contains(root)) return;
+      if ((e.target as HTMLElement).closest('input, textarea')) return;
+      if (e.key === 'ArrowRight') goNext();
+      if (e.key === 'ArrowLeft') goPrev();
+    });
+    let sx = 0;
+    stage.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) (dx < 0 ? goNext : goPrev)();
+    });
+    $('.viewer-fs').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else root.requestFullscreen?.();
+    });
+    let rt: number;
+    const redraw = () => { clearTimeout(rt); rt = window.setTimeout(() => show(groupFor(current[0]), null), 200); };
+    window.addEventListener('resize', redraw);
+    document.addEventListener('fullscreenchange', redraw);
+
+    await show(current, null);
+  }
+
+  function setup() {
+    document.querySelectorAll<HTMLElement>('.pdf-viewer').forEach((root) => {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); mount(root); }
+      }, { rootMargin: '300px' });
+      io.observe(root);
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import CatalogueGrid from '../components/CatalogueGrid.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import { catalogues } from '../data/catalogues';
+---
+<Base>
+  <Hero featured={catalogues[0]} />
+  <CatalogueGrid />
+  <About />
+  <Contact />
+</Base>

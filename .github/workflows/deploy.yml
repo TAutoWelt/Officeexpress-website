@@ -1,0 +1,37 @@
+name: Deploy to cPanel
+
+# Manual only for now: Actions tab > "Deploy to cPanel" > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Where to deploy'
+        type: choice
+        options: [preview, production]
+        default: preview
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Uploads only changed files; never deletes anything it did not upload,
+      # and never touches /documents (the catalogue PDFs).
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ inputs.target == 'production' && secrets.FTP_DIR_PRODUCTION || secrets.FTP_DIR_PREVIEW }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            documents/**

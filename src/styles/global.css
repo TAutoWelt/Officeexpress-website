@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/unbounded';
+
+@theme {
+  --color-brand: #ed1c24;
+  --color-brand-dark: #c4121a;
+  --color-ink: #231f20;
+  --color-muted: #6b6668;
+  --color-paper: #f6f4f2;
+  --color-line: #e7e3df;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-display: 'Unbounded Variable', 'Manrope Variable', system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-white text-ink font-sans antialiased; }
+::selection { background: var(--color-brand); color: white; }
+
+/* ---------- Reveal on scroll ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- Floating cover in the hero ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-14px) rotate(0.5deg); }
+}
+.float { animation: float 7s ease-in-out infinite; }
+
+@keyframes blob {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg) scale(1); }
+  50% { border-radius: 58% 42% 38% 62% / 55% 35% 65% 45%; transform: rotate(25deg) scale(1.06); }
+}
+.blob { animation: blob 16s ease-in-out infinite; }
+
+/* ---------- Marquee ---------- */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 30s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+
+/* ---------- 3D tilt cards ---------- */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+  will-change: transform;
+}
+.tilt-glare {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.55), transparent 55%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.group:hover .tilt-glare { opacity: 1; }
+
+/* ---------- Header on scroll ---------- */
+.site-header[data-scrolled='true'] { @apply bg-white/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl; }
+
+/* ---------- View transitions ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .float, .blob, .marquee { animation: none; }
+  .tilt { transition: none; transform: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

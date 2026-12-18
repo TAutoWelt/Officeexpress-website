@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://officeexpress.com.mk/sitemap-index.xml

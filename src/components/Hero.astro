@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { type Catalogue, coverOf, catalogues } from '../data/catalogues';
+interface Props { featured: Catalogue }
+const { featured } = Astro.props;
+const brands = ['MAPED', 'KARBON', 'OPTIMA', 'PARKER', 'BTS STREET', 'EUROCOM', 'SCHOOL COLLECTION', 'GIFT PROGRAM'];
+---
+<section class="relative overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-24">
+  <div class="pointer-events-none absolute -right-40 -top-40 size-[38rem] bg-brand/10 blur-3xl blob" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -left-52 top-1/2 size-[30rem] bg-ink/5 blur-3xl blob" style="animation-delay:-6s" aria-hidden="true"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
+    <div>
+      <p class="hero-in inline-flex items-center gap-2 rounded-full bg-brand/10 px-3.5 py-1.5 text-sm font-semibold text-brand" style="--d:0">
+        <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-brand"></span></span>
+        Ново: {featured.title}
+      </p>
+      <h1 class="hero-in mt-6 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.4rem]" style="--d:1">
+        Сè за <span class="text-brand">канцеларија</span>, училиште и подарок.
+      </h1>
+      <p class="hero-in mt-6 max-w-xl text-lg leading-relaxed text-muted" style="--d:2">
+        Прелистајте ги каталозите на Офис Експрес онлајн или превземете ги во PDF. {catalogues.length} каталози, на едно место.
+      </p>
+      <div class="hero-in mt-9 flex flex-wrap gap-3" style="--d:3">
+        <a href={`/katalozi/${featured.slug}/`} class="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white shadow-[0_12px_30px_-10px_rgb(237_28_36_/_0.7)] transition hover:-translate-y-0.5 hover:bg-brand-dark">
+          Прелистај го новиот каталог
+          <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#katalozi" class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3.5 font-semibold transition hover:border-ink">Сите каталози</a>
+      </div>
+    </div>
+
+    <a href={`/katalozi/${featured.slug}/`} class="group relative block" aria-label={featured.title}>
+      <div data-parallax="-0.06">
+        <div class="float">
+          <div class="hero-cover relative rounded-[2rem] bg-white p-3 shadow-[0_40px_80px_-30px_rgb(35_31_32_/_0.35)] ring-1 ring-line transition-transform duration-700 group-hover:scale-[1.02]">
+            <Image src={coverOf(featured)} alt={`Корица: ${featured.title}`} widths={[600, 882]} sizes="(min-width: 1024px) 560px, 100vw" class="aspect-[3/2] w-full rounded-[1.5rem] object-cover" loading="eager" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="marquee-wrap relative mt-20 overflow-hidden border-y border-line py-5" aria-hidden="true">
+    <div class="marquee flex w-max gap-14 whitespace-nowrap font-display text-xl font-semibold text-ink/25">
+      {[...brands, ...brands].map((b) => (<span class="flex items-center gap-14">{b}<span class="size-2 rounded-full bg-brand/60"></span></span>))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-in {
+    animation: hero-in 1s var(--ease-out-expo) both;
+    animation-delay: calc(var(--d) * 110ms + 100ms);
+  }
+  .hero-cover { animation: hero-cover 1.3s var(--ease-out-expo) 0.25s both; }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+  @keyframes hero-cover { from { opacity: 0; transform: translateY(60px) rotate(4deg) scale(0.94); } }
+  @media (prefers-reduced-motion: reduce) { .hero-in, .hero-cover { animation: none; } }
+</style>

@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ogDefault from '../assets/covers/promo-2027.webp';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+}
+const {
+  title,
+  description = 'Офис Експрес, Кочани: канцелариски материјали, училишен прибор, канцелариски мебел и промотивни подароци. Прелистајте ги нашите каталози.',
+  image = ogDefault,
+} = Astro.props;
+const fullTitle = title ? `${title} | Офис Експрес` : 'Офис Експрес | Каталози';
+const og = await getImage({ src: image, format: 'jpg', width: 1200 });
+const ogUrl = new URL(og.src, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ed1c24" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Офис Експрес" />
+    <meta property="og:locale" content="mk_MK" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <ClientRouter />
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-full">Скокни до содржината</a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      document.addEventListener('astro:page-load', initMotion);
+    </script>
+  </body>
+</html>
