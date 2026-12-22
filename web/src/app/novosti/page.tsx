@@ -14,7 +14,7 @@ export default function NewsPage() {
   const items = getNews();
   return (
     <>
-      <PageIntro title="Новости" text="Нови каталози, брендови и идеи за работниот простор." accent="#dfd2ff" objects={["plane", "pushpin", "sticky"]} />
+      <PageIntro title="Новости" text="Нови каталози, брендови и идеи за работниот простор." accent="#dfd2ff" objects={["plane", "pushpin", "paper"]} />
       <Reveal stagger className="container-page grid gap-x-6 gap-y-12 pt-12 pb-[clamp(72px,9.5vw,136px)] md:grid-cols-6 lg:pt-16">
         {items.map((n, i) => {
           const catalog = getCatalog(n.catalogSlug)!;

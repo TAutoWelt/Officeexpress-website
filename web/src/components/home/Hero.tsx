@@ -15,7 +15,7 @@ export function Hero() {
           <p className="animate-rise mt-6 max-w-[33rem] text-lg text-muted lg:text-xl lg:leading-relaxed" style={delay(0.2)}>
             Комплетно решение за канцелариско работење, училишни потреби и професионално опремување на вашиот деловен простор.
           </p>
-          <div className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row" style={delay(0.3)}>
+          <div className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={delay(0.3)}>
             <Button href="/katalozi">ИСТРАЖИ КАТАЛОЗИ</Button>
             <Button href="/kontakt?tip=ponuda" variant="outline">ПОБАРАЈ ПОНУДА</Button>
           </div>

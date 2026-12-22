@@ -17,20 +17,20 @@ type Layer = {
   z: number;
 };
 
-// The red ring is drawn in two halves so objects can pass through it.
-const ring = { x: 8, y: 8, w: 84 };
+// Objects below z 2 stand behind the red ring, the rest in front of it.
+const ring = { x: 7, y: 7, w: 86 };
 const layers: Layer[] = [
-  { name: "sphere-blue", x: 70, y: 2, w: 17, depth: 0.12, exit: [60, -120, 0], z: 1 },
-  { name: "binder", x: 58, y: 13, w: 30, depth: 0.3, exit: [150, -160, 14], z: 1 },
-  { name: "notebook-purple", x: 29, y: 24, w: 38, depth: 0.5, exit: [-30, -110, -10], z: 3 },
-  { name: "calculator", x: 54, y: 45, w: 29, depth: 0.42, exit: [130, 40, 16], z: 3 },
-  { name: "pencil", x: 15, y: 47, w: 32, depth: 0.8, exit: [-190, 60, -26], z: 5 },
-  { name: "sticky", x: 71, y: 64, w: 25, depth: 0.72, exit: [180, 90, 22], z: 5 },
-  { name: "marker", x: 2, y: 24, w: 18, depth: 0.66, exit: [-180, -60, -30], z: 5 },
-  { name: "clip-red", x: 87, y: 38, w: 10, depth: 0.95, exit: [220, -80, 40], z: 6 },
-  { name: "clip", x: 40, y: 85, w: 9, depth: 0.95, exit: [-60, 130, -50], z: 6 },
-  { name: "plane", x: 10, y: -1, w: 37, depth: 1, exit: [420, -330, 12], z: 6 },
-  { name: "sphere-yellow", x: 1, y: 76, w: 10, depth: 0.85, exit: [-120, 60, 0], z: 4 },
+  { name: "paper", x: 9, y: 4, w: 27, depth: 0.2, exit: [-90, -150, -16], z: 1 },
+  { name: "chair", x: 62, y: 5, w: 32, depth: 0.28, exit: [150, -120, 10], z: 1 },
+  { name: "notebook", x: 4, y: 23, w: 34, depth: 0.45, exit: [-150, -70, -14], z: 1 },
+  { name: "backpack", x: 31, y: 17, w: 41, depth: 0.5, exit: [0, -90, -5], z: 3 },
+  { name: "pencils", x: 2, y: 54, w: 40, depth: 0.75, exit: [-190, 70, -26], z: 5 },
+  { name: "calculator", x: 54, y: 57, w: 37, depth: 0.68, exit: [170, 80, 18], z: 5 },
+  { name: "eraser", x: 37, y: 84, w: 21, depth: 0.9, exit: [-40, 130, -30], z: 6 },
+  { name: "marker", x: 80, y: 47, w: 20, depth: 0.95, exit: [220, -40, 34], z: 6 },
+  { name: "pen", x: -1, y: 40, w: 17, depth: 0.95, exit: [-220, -30, -40], z: 6 },
+  { name: "clip-red", x: 91, y: 27, w: 7, depth: 1, exit: [200, -120, 50], z: 6 },
+  { name: "plane", x: 35, y: -2, w: 33, depth: 1, exit: [420, -330, 12], z: 6 },
 ];
 
 const at = (l: { x: number; y: number; w: number }, z: number): CSSProperties => ({ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, zIndex: z });
@@ -78,21 +78,17 @@ export function HeroScene() {
     { scope: root },
   );
 
-  const half = (side: "back" | "front", z: number) => (
-    <div data-ring className="absolute" style={at(ring, z)}>
-      <div data-depth={0.22}>
-        <div className="scene-ring">
-          <ObjectImage name={`ring-${side}`} sizes="(min-width: 1024px) 540px, 80vw" eager />
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <div ref={root} aria-hidden className="relative mx-auto aspect-square w-full max-w-[700px] min-[1000px]:max-w-[min(700px,calc(100svh-110px))]">
       <div className="absolute inset-[7%] rounded-full bg-[#ffe38a]" />
       <div className="absolute right-[1%] bottom-[5%] size-[33%] rounded-full bg-[#cfe2ff]" />
-      {half("back", 2)}
+      <div data-ring className="absolute" style={at(ring, 2)}>
+        <div data-depth={0.22}>
+          <svg viewBox="0 0 100 100" className="scene-ring block w-full overflow-visible text-brand">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="6.5" />
+          </svg>
+        </div>
+      </div>
       {layers.map((l, i) => (
         <div key={l.name} data-layer={i} className="absolute will-change-transform" style={at(l, l.z)}>
           <div data-depth={l.depth}>
@@ -110,7 +106,6 @@ export function HeroScene() {
           </div>
         </div>
       ))}
-      {half("front", 4)}
     </div>
   );
 }

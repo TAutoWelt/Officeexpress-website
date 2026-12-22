@@ -25,7 +25,7 @@ export type Category = {
   name: string;
   slug: string;
   description: string;
-  /** Decorative 3D objects from public/images/objects. */
+  /** Product photos from public/images/products. */
   objects: ObjectPlacement[];
   accent: string;
   sortOrder: number;

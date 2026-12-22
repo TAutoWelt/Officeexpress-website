@@ -4,7 +4,7 @@ type Props = { title: string; text?: string; accent?: string; objects?: [string,
 
 /** Heading band of the inner pages, with up to three floating objects on the right. */
 export function PageIntro({ title, text, accent = "#ffe38a", objects, children }: Props) {
-  const place = ["left-[2%] top-[12%] w-[31%]", "right-0 top-0 w-[29%]", "left-[38%] bottom-0 w-[29%]"];
+  const place = ["left-0 top-[8%] w-[40%]", "right-0 top-0 w-[36%]", "left-[36%] bottom-0 w-[36%]"];
   return (
     <section className="container-page pt-4">
       <div className="relative grid gap-6 overflow-hidden rounded-card px-6 pt-10 pb-8 sm:px-10 md:min-h-[400px] md:py-12 md:grid-cols-[1.5fr_1fr] md:items-center lg:px-16" style={{ background: accent }}>

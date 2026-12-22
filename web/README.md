@@ -33,7 +33,7 @@ Checks: `npm run lint` and `npm run typecheck`. No environment variables are nee
 | `src/app/globals.css` | Brand colours, type and the CSS 3D booklet |
 | `public/brand/` | Official logo (dark version for light pages, light version for the footer) |
 | `public/images/covers/` | Straight front covers, 600 x 848 |
-| `public/images/objects/` | 3D stationery objects, transparent WebP |
+| `public/images/products/` | Product photos without background, transparent WebP |
 
 ## Change content
 
@@ -46,7 +46,7 @@ PDF links point to the files on officeexpress.com.mk.
 
 ## Asset tools (optional)
 
-- `npm run objects` renders the stationery models in `tools/objects/objects.js`. Needs Playwright with Chromium.
+- `tools/photos/cut.py` cuts the product photos out of their backgrounds. Sources and licence: `tools/photos/SOURCES.md`.
 - `python3 tools/covers/flatten.py` turned the old perspective mock-ups from `../src/assets/covers` into straight covers. Needs Pillow and NumPy.
 
 ## Motion

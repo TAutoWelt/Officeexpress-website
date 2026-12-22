@@ -11,7 +11,7 @@ export function OfficeCorner() {
       <div className="absolute top-[12%] left-[9%] h-[34%] w-[30%] rounded-xl bg-white/70" />
       <Parallax distance={16} className="absolute bottom-[8%] left-[38%] w-[37%]"><ObjectImage name="chair" sizes="260px" /></Parallax>
       <Parallax distance={30} className="absolute bottom-[14%] left-[7%] w-[27%]"><ObjectImage name="lamp" sizes="200px" /></Parallax>
-      <Parallax distance={24} className="absolute right-[5%] bottom-[11%] w-[22%]"><ObjectImage name="binder" sizes="180px" /></Parallax>
+      <Parallax distance={24} className="absolute right-[5%] bottom-[11%] w-[27%]"><ObjectImage name="binders" sizes="180px" /></Parallax>
       <Parallax distance={70} rotate={8} className="absolute top-[9%] right-[8%] w-[25%]"><ObjectImage name="plane" sizes="180px" /></Parallax>
     </div>
   );

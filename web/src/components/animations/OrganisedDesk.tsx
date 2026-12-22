@@ -15,16 +15,17 @@ type Item = {
 };
 
 const items: Item[] = [
-  { name: "flat-notebook", desktop: [0, 0, 213], mobile: [0, 0, 155], mess: [90, 70, -24] },
-  { name: "flat-pencil", desktop: [240, 0, 35], mobile: [173, 0, 26], mess: [-160, 40, 68] },
-  { name: "flat-pen", desktop: [302, 0, 35], mobile: [215, 0, 25], mess: [190, -50, -52] },
-  { name: "flat-marker", desktop: [364, 0, 86], mobile: [262, 0, 63], mess: [-90, 90, 38] },
-  { name: "flat-sticky", desktop: [477, 0, 167], mobile: [220, 264, 120], mess: [150, 60, 28] },
-  { name: "flat-eraser", desktop: [477, 179, 90], mobile: [220, 404, 60], mess: [-190, -60, -70] },
-  { name: "flat-clip", desktop: [587, 179, 57], mobile: [301, 404, 39], mess: [70, 50, 110] },
-  { name: "flat-scissors", desktop: [664, 0, 201], mobile: [0, 264, 146], mess: [-120, 30, 62] },
-  { name: "flat-ruler", desktop: [892, 0, 52], mobile: [163, 264, 38], mess: [60, 40, -74] },
-  { name: "flat-calculator", desktop: [971, 0, 231], mess: [-110, 60, 21] },
+  { name: "flat-notebook", desktop: [0, 0, 228], mobile: [0, 0, 155], mess: [90, 70, -24] },
+  { name: "flat-pencil", desktop: [255, 0, 14], mobile: [180, 0, 9], mess: [-160, 40, 68] },
+  { name: "flat-pen", desktop: [296, 0, 26], mobile: [209, 0, 18], mess: [190, -50, -52] },
+  { name: "flat-brush", desktop: [349, 0, 34], mobile: [242, 0, 23], mess: [120, 80, 74] },
+  { name: "flat-marker", desktop: [410, 0, 88], mobile: [280, 0, 60], mess: [-90, 90, 38] },
+  { name: "flat-sticky", desktop: [525, 0, 160], mobile: [210, 264, 130], mess: [150, 60, 28] },
+  { name: "flat-eraser", desktop: [545, 180, 39], mobile: [229, 404, 26], mess: [-190, -60, -70] },
+  { name: "flat-clip", desktop: [622, 180, 43], mobile: [292, 404, 29], mess: [70, 50, 110] },
+  { name: "flat-scissors", desktop: [712, 0, 122], mobile: [18, 264, 89], mess: [-120, 30, 62] },
+  { name: "flat-ruler", desktop: [861, 0, 34], mobile: [146, 264, 25], mess: [60, 40, -74] },
+  { name: "flat-calculator", desktop: [924, 0, 278], mess: [-110, 60, 21] },
 ];
 
 const pct = ([x, y, w]: [number, number, number], bw: number, bh: number) => [`${(x / bw) * 100}%`, `${(y / bh) * 100}%`, `${(w / bw) * 100}%`];

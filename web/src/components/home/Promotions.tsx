@@ -45,8 +45,8 @@ export function Promotions() {
               <Parallax distance={26} className="relative w-[min(66%,280px)] sm:w-[min(80%,300px)]">
                 <TiltCard><Book cover={lead.coverImage} title={lead.title} sizes="300px" /></TiltCard>
               </Parallax>
-              <Parallax distance={90} rotate={10} className="absolute right-[4%] bottom-[8%] w-[24%] max-w-28"><ObjectImage name="gift" /></Parallax>
-              <Parallax distance={60} rotate={-14} className="absolute top-[12%] left-[4%] w-[16%] max-w-20"><ObjectImage name="pen" /></Parallax>
+              <Parallax distance={90} rotate={10} className="absolute right-[4%] bottom-[10%] w-[34%] max-w-40"><ObjectImage name="gift" /></Parallax>
+              <Parallax distance={60} rotate={-14} className="absolute top-[12%] left-[4%] w-[20%] max-w-24"><ObjectImage name="pen" /></Parallax>
             </div>
           </div>
         </Reveal>
