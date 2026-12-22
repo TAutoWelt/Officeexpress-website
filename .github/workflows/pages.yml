@@ -1,6 +1,7 @@
 name: Preview on GitHub Pages
 
-# Publishes main at the root of the Pages site and the redesign-steep branch under /steep/.
+# Publishes main at the root of the Pages site, the redesign-steep branch under /steep/
+# and the Next.js prototype (web/) under /prototype/.
 # GitHub only lets main deploy to Pages, so branch pushes trigger this run (on main) through
 # the "Branch changed" workflow that lives on the branch.
 on:
@@ -59,6 +60,23 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/steep/
+
+      # The prototype comes from its working branch, or from main once that branch is gone.
+      # A failure here never blocks the other two versions.
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-7kzahw
+          path: site-prototype
+        continue-on-error: true
+      - name: Build the Next.js prototype into /prototype/
+        continue-on-error: true
+        run: |
+          if [ -f site-prototype/web/package.json ]; then cd site-prototype/web; else cd site-main/web; fi
+          npm ci && npm run build
+          cp -r out "$GITHUB_WORKSPACE/site-main/dist/prototype"
+        env:
+          STATIC_EXPORT: '1'
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/prototype
 
       - uses: actions/upload-pages-artifact@v3
         with:

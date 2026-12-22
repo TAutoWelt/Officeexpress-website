@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { company, navigation } from "@/data/company";
+import { asset } from "@/lib/asset";
 
 const isActive = (href: string, path: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
@@ -42,7 +43,7 @@ export function Header() {
     <header className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-line bg-paper/95 backdrop-blur-md" : "border-transparent bg-paper"}`}>
       <div className="container-page flex h-[68px] items-center justify-between gap-6 min-[1100px]:h-[84px]">
         <Link href="/" onClick={() => setOpen(false)} className="shrink-0">
-          <Image src="/brand/office-express-dark.png" alt="Office Express, почетна" width={900} height={137} sizes="230px" loading="eager" className="h-auto w-[178px] min-[1100px]:w-[214px]" />
+          <Image src={asset("/brand/office-express-dark.png")} alt="Office Express, почетна" width={900} height={137} sizes="230px" loading="eager" className="h-auto w-[178px] min-[1100px]:w-[214px]" />
         </Link>
 
         <nav aria-label="Главна навигација" className="hidden min-[1100px]:block">

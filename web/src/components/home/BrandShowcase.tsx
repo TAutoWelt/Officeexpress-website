@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
 import { Book } from "@/components/catalogs/Book";
+import { asset } from "@/lib/asset";
 import { getBrands, getCatalogsByBrand } from "@/lib/content";
 
 export function BrandGrid() {
@@ -14,7 +15,7 @@ export function BrandGrid() {
             <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-(--ease-out) group-hover/card:scale-y-100" style={{ background: b.accent }} />
             <span className="relative block">
               {b.logo ? (
-                <Image src={b.logo} alt={b.name} width={160} height={56} className="h-10 w-auto object-contain" />
+                <Image src={asset(b.logo)} alt={b.name} width={160} height={56} className="h-10 w-auto object-contain" />
               ) : (
                 <span className="block font-display text-[clamp(1.6rem,3vw,2.6rem)] leading-none font-extrabold tracking-[-0.04em]">{b.name}</span>
               )}

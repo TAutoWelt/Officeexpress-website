@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { company, navigation } from "@/data/company";
+import { asset } from "@/lib/asset";
 import { getCategories } from "@/lib/content";
 
 const link = "inline-block py-1.5 text-white/75 transition-colors hover:text-white";
@@ -11,7 +12,7 @@ export function Footer() {
       <div className="container-page pt-16 pb-8 sm:pt-20">
         <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr_1.3fr]">
           <div>
-            <Image src="/brand/office-express-light.png" alt="Office Express" width={1000} height={153} sizes="260px" className="h-auto w-[240px]" />
+            <Image src={asset("/brand/office-express-light.png")} alt="Office Express" width={1000} height={153} sizes="260px" className="h-auto w-[240px]" />
             <p className="mt-6 max-w-[17rem] text-white/75">Професионално снабдување. Повеќе можности. Подобра организација.</p>
           </div>
           <nav aria-label="Навигација во подножје">

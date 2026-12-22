@@ -56,5 +56,8 @@ Every section is complete without JavaScript.
 
 ## Deployment notes
 
-Not deployed yet, and `robots` is set to `noindex` in `src/app/layout.tsx`; remove that before launch.
+The GitHub Pages preview publishes a static export under `/prototype/` (see `.github/workflows/pages.yml`).
+It is built with `STATIC_EXPORT=1 BASE_PATH=/<repo>/prototype npm run build`, which writes to `out/`.
+
+Not live on the real domain yet, and `robots` is set to `noindex` in `src/app/layout.tsx`; remove that before launch.
 `next start` needs a Node.js server. The form on the contact page opens an e-mail; real delivery is a later phase.
