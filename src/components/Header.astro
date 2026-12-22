@@ -10,9 +10,9 @@ const nav = [
 ];
 ---
 <header class="site-header fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300" transition:persist>
-  <div class="mx-auto grid h-18 max-w-[1200px] grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr] sm:px-8">
+  <div class="mx-auto grid h-20 max-w-[1200px] lg:h-24 grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr] sm:px-8">
     <a href={u('/')} class="w-fit shrink-0" aria-label="Офис Експрес, почетна">
-      <Image src={logo} alt="Office Express" width={190} class="h-auto w-[150px] sm:w-[180px]" loading="eager" />
+      <Image src={logo} alt="Office Express" width={600} widths={[300, 600]} sizes="(min-width: 640px) 360px, 240px" class="h-auto w-[240px] sm:w-[300px] lg:w-[360px]" loading="eager" />
     </a>
 
     <nav class="hidden items-center gap-8 md:flex" aria-label="Главна навигација">
@@ -30,7 +30,7 @@ const nav = [
     </button>
   </div>
 
-  <div id="mobile-menu" class="pointer-events-none fixed inset-x-0 top-18 bottom-0 bg-white opacity-0 transition-opacity duration-300 md:hidden" aria-hidden="true">
+  <div id="mobile-menu" class="pointer-events-none fixed inset-x-0 top-20 bottom-0 bg-white opacity-0 transition-opacity duration-300 md:hidden" aria-hidden="true">
     <nav class="flex flex-col gap-3 px-6 pt-10" aria-label="Мобилна навигација">
       {nav.map((n, i) => (
         <a href={n.href} class="mobile-link translate-y-3 font-serif text-5xl opacity-0 transition duration-500" style={`transition-delay:${80 + i * 60}ms`}>{n.label}</a>

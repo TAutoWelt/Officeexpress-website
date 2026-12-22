@@ -54,7 +54,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 body { @apply bg-paper text-ink font-sans antialiased; font-size: 17px; line-height: 1.45; font-weight: 400; }
 h1, h2 { font-family: var(--font-serif); font-weight: 400; font-optical-sizing: auto; }
 ::selection { background: var(--color-peach); color: var(--color-sienna); }

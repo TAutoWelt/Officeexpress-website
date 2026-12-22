@@ -1,10 +1,27 @@
 ---
 // DRAFT TEXT: the old "За нас" page was empty, so this copy needs Tomi's review.
+// Icons are simple line drawings (24px grid) that draw themselves when the card scrolls into view.
 const areas = [
-  { tag: 'Канцеларија', title: 'Канцелариски материјали', text: 'Хартија, регистратори, пенкала и сè што секојдневно ѝ треба на една канцеларија.' },
-  { tag: 'Училиште', title: 'Училишен програм', text: 'Ранци, тетратки, бои и прибор од брендови како Maped, Karbon и Optima.' },
-  { tag: 'Простор', title: 'Канцелариски мебел', text: 'Работни маси, столици и решенија за опремување на цел простор.' },
-  { tag: 'Подароци', title: 'Промо и подароци', text: 'Брендирани промотивни производи и корпоративни подароци за секоја прилика.' },
+  {
+    title: 'Канцелариски материјали',
+    text: 'Хартија, регистратори, пенкала и сè што секојдневно ѝ треба на една канцеларија.',
+    icon: ['M7 3h7l5 5v13H7z', 'M14 3v5h5', 'M10 12h6', 'M10 15.5h6', 'M10 19h3.5', 'M4 6v15h3'],
+  },
+  {
+    title: 'Училишен програм',
+    text: 'Ранци, тетратки, бои и прибор од брендови како Maped, Karbon и Optima.',
+    icon: ['M2 9.5 12 4l10 5.5L12 15z', 'M6 11.7v4.8C8 18.8 16 18.8 18 16.5v-4.8', 'M22 9.5V15'],
+  },
+  {
+    title: 'Канцелариски мебел',
+    text: 'Работни маси, столици и решенија за опремување на цел простор.',
+    icon: ['M8 3h8a1.5 1.5 0 0 1 1.5 1.5V10h-11V4.5A1.5 1.5 0 0 1 8 3z', 'M5 12.5h14', 'M5 10v2.5M19 10v2.5', 'M12 12.5V17', 'M6.5 20.5 12 17l5.5 3.5', 'M12 17v3.5'],
+  },
+  {
+    title: 'Промо и подароци',
+    text: 'Брендирани промотивни производи и корпоративни подароци за секоја прилика.',
+    icon: ['M3.5 8.5h17v4h-17z', 'M5 12.5V21h14v-8.5', 'M12 8.5V21', 'M12 8.5C10.5 4 6.5 3.5 6.5 6c0 2 3 2.5 5.5 2.5z', 'M12 8.5c1.5-4.5 5.5-5 5.5-2.5 0 2-3 2.5-5.5 2.5z'],
+  },
 ];
 ---
 <section id="za-nas" class="py-20 lg:py-28">
@@ -19,12 +36,33 @@ const areas = [
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
       {areas.map((a, i) => (
-        <div class="rounded-[24px] bg-mist px-6 py-7" data-reveal style={`--i:${i}`}>
-          <p class="tag">{a.tag}</p>
-          <h3 class="mt-2 text-[20px] font-[500]">{a.title}</h3>
+        <div class="area-card group rounded-[24px] bg-mist px-6 py-7 transition-colors duration-500 hover:bg-[#ececee]" data-reveal style={`--i:${i}`}>
+          <span class="icon-wrap relative grid size-16 place-items-center rounded-[18px] bg-ink shadow-float transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 group-hover:-rotate-6">
+            <svg class="relative size-9" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {a.icon.map((d, j) => <path d={d} pathLength="1" style={`--j:${j}`} />)}
+            </svg>
+          </span>
+          <h3 class="mt-6 text-[20px] font-[500]">{a.title}</h3>
           <p class="mt-2 text-[16px] leading-normal text-ink/80">{a.text}</p>
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .area-card path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 80ms + var(--j) * 120ms + 250ms);
+  }
+  .area-card.is-in path { stroke-dashoffset: 0; }
+  /* Redraw on hover */
+  .area-card:hover path { animation: redraw 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--j) * 70ms); }
+  @keyframes redraw { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .area-card path { stroke-dashoffset: 0; transition: none; }
+    .area-card:hover path { animation: none; }
+  }
+</style>
