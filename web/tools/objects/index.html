@@ -1,0 +1,52 @@
+<!doctype html>
+<style>body{margin:0;background:#fafaf8}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import * as O from "./objects.js";
+
+const S = 1000;
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+r.setSize(S, S);
+r.shadowMap.enabled = true;
+r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.NeutralToneMapping;
+r.toneMappingExposure = 0.8;
+document.body.append(r.domElement);
+const env = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+
+/** Renders one object, fitted to the frame. `half` keeps only the part behind or in front of the centre. */
+window.renderObject = ({ make, args = [], rot = [0, 0, 0], half }) => {
+  const scene = new THREE.Scene();
+  scene.environment = env;
+  scene.environmentIntensity = 0.62;
+  const o = O[make](...args);
+  const g = new THREE.Group();
+  o.rotation.set(...rot);
+  g.add(o);
+  scene.add(g);
+  const box = new THREE.Box3().setFromObject(g, true);
+  const c = box.getCenter(new THREE.Vector3());
+  g.position.sub(c);
+  const R = Math.max(box.max.x - box.min.x, box.max.y - box.min.y) / 2;
+  const cam = new THREE.PerspectiveCamera(20, 1, 0.1, 200);
+  const depth = (box.max.z - box.min.z) / 2;
+  cam.position.z = (R * 1.06) / Math.tan((10 * Math.PI) / 180) + depth;
+  const key = new THREE.DirectionalLight("#fff4e6", 2.3);
+  key.position.set(-5, 9, 10);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 });
+  key.shadow.radius = 5;
+  key.shadow.bias = -0.0006;
+  key.shadow.normalBias = 0.02;
+  const rim = new THREE.DirectionalLight("#dfe9ff", 0.9);
+  rim.position.set(7, -2, 4);
+  scene.add(key, rim);
+  r.clippingPlanes = half ? [new THREE.Plane(new THREE.Vector3(0, 0, half === "front" ? 1 : -1), half === "front" ? 0 : 0.12)] : [];
+  r.render(scene, cam);
+  return r.domElement.toDataURL("image/png");
+};
+window.ready = true;
+</script>
