@@ -1,0 +1,154 @@
+{
+  "ring-back": [
+    1000,
+    1000
+  ],
+  "ring-front": [
+    1000,
+    1000
+  ],
+  "notebook": [
+    607,
+    800
+  ],
+  "notebook-blue": [
+    622,
+    800
+  ],
+  "pencil": [
+    555,
+    800
+  ],
+  "pen": [
+    547,
+    800
+  ],
+  "marker": [
+    430,
+    800
+  ],
+  "clip": [
+    475,
+    800
+  ],
+  "clip-red": [
+    547,
+    800
+  ],
+  "binder": [
+    460,
+    800
+  ],
+  "plane": [
+    759,
+    631
+  ],
+  "sticky": [
+    800,
+    621
+  ],
+  "ruler": [
+    410,
+    800
+  ],
+  "scissors": [
+    717,
+    800
+  ],
+  "calculator": [
+    713,
+    800
+  ],
+  "eraser": [
+    710,
+    800
+  ],
+  "pushpin": [
+    563,
+    800
+  ],
+  "stapler": [
+    800,
+    479
+  ],
+  "chair": [
+    415,
+    800
+  ],
+  "lamp": [
+    524,
+    800
+  ],
+  "palette": [
+    800,
+    584
+  ],
+  "brush": [
+    473,
+    800
+  ],
+  "gift": [
+    691,
+    800
+  ],
+  "sharpener": [
+    800,
+    581
+  ],
+  "sphere-blue": [
+    800,
+    800
+  ],
+  "sphere-yellow": [
+    800,
+    800
+  ],
+  "flat-notebook": [
+    517,
+    800
+  ],
+  "flat-pencil": [
+    86,
+    800
+  ],
+  "flat-pen": [
+    85,
+    800
+  ],
+  "flat-marker": [
+    209,
+    800
+  ],
+  "flat-marker-pink": [
+    209,
+    800
+  ],
+  "flat-clip": [
+    305,
+    800
+  ],
+  "flat-sticky": [
+    800,
+    800
+  ],
+  "flat-ruler": [
+    127,
+    800
+  ],
+  "flat-scissors": [
+    489,
+    800
+  ],
+  "flat-calculator": [
+    560,
+    800
+  ],
+  "flat-eraser": [
+    477,
+    800
+  ],
+  "notebook-purple": [
+    607,
+    800
+  ]
+}

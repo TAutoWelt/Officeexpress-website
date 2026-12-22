@@ -1,0 +1,285 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+
+:root {
+  --oe-primary: #ed1c24; /* official logo red */
+  --oe-primary-strong: #d3131b; /* same hue, darker: small text and buttons (AA contrast) */
+  --oe-secondary: #020606; /* official logo black */
+
+  --oe-background: #fafaf8;
+  --oe-surface: #ffffff;
+  --oe-text: #202124;
+  --oe-muted: #5f646a;
+  --oe-border: #e8e8e5;
+
+  --radius-card: clamp(20px, 2.2vw, 32px);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --color-brand: var(--oe-primary);
+  --color-brand-strong: var(--oe-primary-strong);
+  --color-ink: var(--oe-text);
+  --color-paper: var(--oe-background);
+  --color-surface: var(--oe-surface);
+  --color-muted: var(--oe-muted);
+  --color-line: var(--oe-border);
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --radius-card: var(--radius-card);
+}
+
+@layer base {
+  html {
+    background: var(--oe-background);
+    color: var(--oe-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--oe-text);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--oe-primary-strong);
+    color: #fff;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(1280px + 2 * clamp(20px, 4vw, 48px));
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+@utility section-space {
+  padding-block: clamp(72px, 9.5vw, 136px);
+}
+@utility text-title {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+}
+@utility text-page {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+
+/* ---------- Entrances that run without JavaScript ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@utility animate-rise {
+  animation: rise 0.8s var(--ease-out) backwards;
+  animation-delay: var(--delay, 0s);
+}
+.page-in {
+  animation: page-in 0.35s ease-out backwards;
+}
+
+/* ---------- Hero scene ---------- */
+@keyframes fly-in {
+  from {
+    translate: var(--from-x) var(--from-y);
+    scale: 0.3;
+    rotate: -50deg;
+    opacity: 0;
+  }
+}
+@keyframes ring-in {
+  from {
+    scale: 0.7;
+    rotate: -24deg;
+    opacity: 0;
+  }
+}
+@keyframes float {
+  from {
+    translate: 0 calc(var(--bob) * -1);
+    rotate: calc(var(--sway) * -1);
+  }
+  to {
+    translate: 0 var(--bob);
+    rotate: var(--sway);
+  }
+}
+.scene-in {
+  animation: fly-in 1.1s cubic-bezier(0.2, 1.15, 0.35, 1) var(--delay, 0s) backwards;
+}
+.scene-ring {
+  animation: ring-in 1s var(--ease-out) backwards;
+}
+.scene-float {
+  animation: float var(--duration, 6s) ease-in-out var(--phase, 0s) infinite alternate;
+}
+
+/* ---------- 3D catalogue ---------- */
+.book-stage {
+  position: relative;
+  perspective: 1400px;
+}
+.book-shadow {
+  position: absolute;
+  inset: 8% 2% 0 6%;
+  background: rgb(32 33 36 / 0.42);
+  filter: blur(18px);
+  translate: 0 22px;
+  transition: opacity 0.5s, translate 0.5s var(--ease-out);
+  opacity: 0.8;
+}
+.book-stage:hover > .book-shadow {
+  opacity: 1;
+  translate: 0 34px;
+}
+.book {
+  --t: 14px;
+  position: relative;
+  aspect-ratio: 600 / 848;
+  transform-style: preserve-3d;
+}
+.book > * {
+  position: absolute;
+  backface-visibility: visible;
+}
+.book-back {
+  inset: 0;
+  background: #fff;
+  border-radius: 1px 3px 3px 1px;
+  transform: translateZ(calc(var(--t) * -1));
+}
+.book-page {
+  inset: 3px 3px 3px 0;
+  background: linear-gradient(90deg, #d8d4ca, #faf8f3 14%, #fff);
+  transform: translateZ(-1.5px);
+}
+/* The two paper edges sit just outside the cover. If their planes cut through the cover,
+   Chromium splits it while sorting the 3D scene and drops parts of large covers. */
+.book-edge {
+  top: 1px;
+  bottom: 1px;
+  right: -0.5px;
+  width: var(--t);
+  background: repeating-linear-gradient(90deg, #f6f3ec 0 1px, #d9d4c8 1px 2px);
+  transform-origin: right;
+  transform: rotateY(90deg);
+}
+.book-foot {
+  left: 0;
+  right: 1px;
+  bottom: -0.5px;
+  height: var(--t);
+  background: repeating-linear-gradient(0deg, #efebe2 0 1px, #d3cdbf 1px 2px);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+}
+.book-cover {
+  inset: 0;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-out);
+}
+.book-cover > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1px 3px 3px 1px;
+  backface-visibility: hidden;
+}
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.28) 2.5%, rgb(0 0 0 / 0.12) 5%, transparent 9%);
+}
+.book-inside {
+  background: linear-gradient(270deg, #ddd9cf, #fbf9f4 18%);
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .group\/card:hover .book-cover,
+  .group\/card:focus-within .book-cover {
+    transform: rotateY(-26deg);
+  }
+}
+
+/* ---------- Object scenes on category cards ---------- */
+.drift {
+  transition: translate 0.7s var(--ease-out), rotate 0.7s var(--ease-out);
+  rotate: var(--r, 0deg);
+}
+@media (hover: hover) {
+  .group\/card:hover .drift,
+  .group\/card:focus-visible .drift {
+    translate: var(--dx, 0) var(--dy, 0);
+    rotate: calc(var(--r, 0deg) + 5deg);
+  }
+}
+
+/* ---------- Organised desk ---------- */
+.desk {
+  aspect-ratio: 340 / 505;
+}
+.desk > * {
+  left: var(--mx);
+  top: var(--my);
+  width: var(--mw);
+}
+@media (min-width: 768px) {
+  .desk {
+    aspect-ratio: 1202 / 330;
+  }
+  .desk > * {
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scene-float {
+    animation: none !important;
+  }
+  .group\/card:hover .book-cover,
+  .group\/card:focus-within .book-cover {
+    transform: none;
+  }
+  .group\/card:hover .drift {
+    translate: none;
+    rotate: var(--r, 0deg);
+  }
+}
